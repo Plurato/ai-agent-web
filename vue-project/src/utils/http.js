@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getToken, clearAuth } from './auth'
 
 const USE_MOCK = (import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false'
 const BASE_API = import.meta.env.VITE_BASE_API || '/api'
@@ -13,10 +14,12 @@ const http = axios.create({
   }
 })
 
-// 请求拦截：可在此注入 Token
+// 请求拦截：注入 Token
 http.interceptors.request.use((config) => {
-  // const token = localStorage.getItem('token')
-  // if (token) config.headers.Authorization = `Bearer ${token}`
+  const token = getToken()
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
   return config
 })
 
@@ -49,6 +52,15 @@ http.interceptors.response.use(
       const err = new Error(msg)
       err.code = p?.code ?? error.response.status
       err.response = error.response
+      
+      // 401 未授权，清除认证信息并跳转到登录页
+      if (error.response.status === 401) {
+        clearAuth()
+        if (window.location.pathname !== '/login') {
+          window.location.href = '/login'
+        }
+      }
+      
       throw err
     } else if (error.request) {
       throw new Error('网络不可用或服务器无响应')
