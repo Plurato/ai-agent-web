@@ -13,5 +13,10 @@ public class AuthResponse {
     private String token;
     private Long userId;
     private String username;
+    private String role;
+    private String email;
+    private String organization;
+    private String phone;
+    private String bio;
 }
 

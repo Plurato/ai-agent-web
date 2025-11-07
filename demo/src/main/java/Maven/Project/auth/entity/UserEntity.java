@@ -8,6 +8,11 @@ public class UserEntity {
     private Long id;
     private String username;
     private String password;
+    private String email;
+    private String organization;
+    private String phone;
+    private String bio;
+    private String role;
     private LocalDateTime createdAt;
 }
 

@@ -1,4 +1,5 @@
 .vscode/
+.cursor/
 .idea/
 .DS_Store
 .env

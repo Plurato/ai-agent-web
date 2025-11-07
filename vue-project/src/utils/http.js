@@ -36,14 +36,14 @@ http.interceptors.response.use(
     const payload = response.data
     // 按后端统一结构解包
     if (payload && typeof payload === 'object' && 'code' in payload && 'data' in payload) {
-      if (payload.code === 0) return payload.data
+      if (payload.code === 0) return response
       const err = new Error(payload.message || '业务失败')
       err.code = payload.code
       err.response = response
       throw err
     }
     // 非统一结构（极少数兼容场景）
-    return payload
+    return response
   },
   (error) => {
     if (error.response) {

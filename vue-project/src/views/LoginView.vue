@@ -86,17 +86,26 @@ const handleLogin = async () => {
 
   try {
     const response = await http.post('/auth/login', form.value)
+    console.log('[LoginView] 完整响应:', response)
+    console.log('[LoginView] response.data:', response.data)
+    const data = response.data.data
+    console.log('[LoginView] 解析的数据:', data)
     
     // 保存 token 和用户信息
-    setToken(response.token)
-    setUserInfo({
-      userId: response.userId,
-      username: response.username
-    })
+    setToken(data.token)
+    const userInfo = {
+      userId: data.userId,
+      username: data.username,
+      role: data.role
+    }
+    console.log('[LoginView] 准备保存的用户信息:', userInfo)
+    setUserInfo(userInfo)
+    console.log('[LoginView] localStorage中的用户信息:', localStorage.getItem('user_info'))
 
     // 跳转到 home 页面
     router.push('/home')
   } catch (err) {
+    console.error('[LoginView] 登录错误:', err)
     error.value = err.message || '登录失败，请重试'
   } finally {
     loading.value = false

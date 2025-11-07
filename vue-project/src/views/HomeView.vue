@@ -37,17 +37,31 @@
             <p class="text-gray-600">浏览所有可用的应用</p>
           </router-link>
 
-          <div class="bg-white rounded-xl shadow-lg p-8">
+          <router-link
+            to="/profile"
+            class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition transform hover:-translate-y-1"
+          >
             <div class="text-4xl mb-4">👤</div>
             <h3 class="text-xl font-semibold text-gray-800 mb-2">个人信息</h3>
             <p class="text-gray-600">查看和编辑您的资料</p>
-          </div>
+          </router-link>
 
           <div class="bg-white rounded-xl shadow-lg p-8">
             <div class="text-4xl mb-4">⚙️</div>
             <h3 class="text-xl font-semibold text-gray-800 mb-2">设置</h3>
             <p class="text-gray-600">管理您的偏好设置</p>
           </div>
+
+          <!-- 管理员专用功能卡片 -->
+          <router-link
+            v-if="isAdminUser"
+            to="/admin/users"
+            class="bg-gradient-to-br from-purple-500 to-indigo-600 text-white rounded-xl shadow-lg p-8 hover:shadow-xl transition transform hover:-translate-y-1"
+          >
+            <div class="text-4xl mb-4">👥</div>
+            <h3 class="text-xl font-semibold mb-2">管理用户</h3>
+            <p class="text-purple-100">查看和管理所有用户</p>
+          </router-link>
         </div>
       </div>
     </div>
@@ -57,15 +71,22 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getUserInfo, clearAuth } from '@/utils/auth'
+import { getUserInfo, clearAuth, isAdmin } from '@/utils/auth'
 
 const router = useRouter()
 const username = ref('')
+const isAdminUser = ref(false)
 
 onMounted(() => {
+  console.log('[HomeView] 组件加载')
   const userInfo = getUserInfo()
+  console.log('[HomeView] 获取到的用户信息:', userInfo)
   if (userInfo) {
     username.value = userInfo.username
+    isAdminUser.value = isAdmin()
+    console.log('[HomeView] isAdminUser设置为:', isAdminUser.value)
+  } else {
+    console.log('[HomeView] 未获取到用户信息')
   }
 })
 

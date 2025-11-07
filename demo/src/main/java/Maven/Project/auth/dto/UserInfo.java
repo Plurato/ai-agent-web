@@ -12,5 +12,11 @@ import lombok.NoArgsConstructor;
 public class UserInfo {
     private Long userId;
     private String username;
+    private String role;
+    private String email;
+    private String organization;
+    private String phone;
+    private String bio;
+    private String token;
 }
 

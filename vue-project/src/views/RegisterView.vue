@@ -117,12 +117,14 @@ const handleRegister = async () => {
       username: form.value.username,
       password: form.value.password
     })
+    const data = response.data.data
     
     // 保存 token 和用户信息
-    setToken(response.token)
+    setToken(data.token)
     setUserInfo({
-      userId: response.userId,
-      username: response.username
+      userId: data.userId,
+      username: data.username,
+      role: data.role
     })
 
     // 跳转到 home 页面

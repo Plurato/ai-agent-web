@@ -31,7 +31,8 @@ export async function getApps(sortBy = null, sortOrder = 'DESC') {
   if (sortBy) params.sortBy = sortBy
   if (sortOrder) params.sortOrder = sortOrder
 
-  // 由于响应拦截器已解包，get('/apps') 直接返回后端的 data（数组）
-  const list = await http.get('/apps', { params })
+  // 获取数据
+  const response = await http.get('/apps', { params })
+  const list = response.data.data
   return (Array.isArray(list) ? list : []).map(normalize)
 }
