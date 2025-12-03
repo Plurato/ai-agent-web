@@ -24,4 +24,7 @@ public class AppEntity {
     private Integer reviews;
     private String author;
     private LocalDate publishedAt;   // 对应数据库字段 published_at
+    private String systemPrompt;     // 对应数据库字段 system_prompt
+    private String themeColor;       // 对应数据库字段 theme_color
+    private String tags;             // JSON 格式存储的标签数组
 }

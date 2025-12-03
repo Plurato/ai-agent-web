@@ -7,6 +7,7 @@ const Register = () => import('@/views/RegisterView.vue')
 const Home = () => import('@/views/HomeView.vue')
 const UserManagement = () => import('@/views/UserManagementView.vue')
 const Profile = () => import('@/views/UserProfileView.vue')
+const Chat = () => import('@/views/ChatView.vue')
 
 const router = createRouter({
   history: createWebHistory(),
@@ -17,6 +18,7 @@ const router = createRouter({
     { path: '/home', name: 'home', component: Home, meta: { requiresAuth: true } },
     { path: '/apps', name: 'apps', component: Apps, meta: { requiresAuth: true } },
     { path: '/profile', name: 'profile', component: Profile, meta: { requiresAuth: true } },
+    { path: '/chat/:appId', name: 'chat', component: Chat, meta: { requiresAuth: true } },
     { path: '/admin/users', name: 'userManagement', component: UserManagement, meta: { requiresAuth: true, requiresAdmin: true } },
   ],
 })

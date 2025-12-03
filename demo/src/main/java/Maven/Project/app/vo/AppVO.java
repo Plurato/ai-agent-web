@@ -23,6 +23,8 @@ public class AppVO {
     private Integer reviews;
     private String author;
     private LocalDate publishedAt;
+    private String systemPrompt;
+    private String themeColor;
     private List<String> tags;
     private List<String> features;
     private List<String> scenarios;

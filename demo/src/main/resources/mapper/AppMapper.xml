@@ -18,6 +18,9 @@
         <result property="reviews" column="reviews"/>
         <result property="author" column="author"/>
         <result property="publishedAt" column="published_at"/>
+        <result property="systemPrompt" column="system_prompt"/>
+        <result property="themeColor" column="theme_color"/>
+        <result property="tags" column="tags"/>
     </resultMap>
 
     <!-- 查询所有应用 -->
