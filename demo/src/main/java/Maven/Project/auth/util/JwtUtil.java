@@ -3,6 +3,7 @@ package Maven.Project.auth.util;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -12,16 +13,20 @@ import java.util.Date;
 @Component
 public class JwtUtil {
     
-    // 密钥（实际项目中应该从配置文件读取）
-    private static final String SECRET_KEY = "my-secret-key-for-jwt-authentication-must-be-at-least-256-bits-long";
-    
     // token 有效期：7天
     private static final long EXPIRATION_TIME = 7 * 24 * 60 * 60 * 1000;
     
     private final SecretKey key;
     
-    public JwtUtil() {
-        this.key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes(StandardCharsets.UTF_8));
+    public JwtUtil(@Value("${jwt.secret:}") String secret) {
+        if (secret == null || secret.isBlank()) {
+            throw new IllegalStateException("JWT_SECRET 未配置：请通过环境变量 JWT_SECRET 或配置项 jwt.secret 设置（长度至少 32 字符）");
+        }
+        byte[] bytes = secret.getBytes(StandardCharsets.UTF_8);
+        if (bytes.length < 32) {
+            throw new IllegalStateException("JWT_SECRET 长度不足：至少需要 32 字符（256-bit）");
+        }
+        this.key = Keys.hmacShaKeyFor(bytes);
     }
     
     /**

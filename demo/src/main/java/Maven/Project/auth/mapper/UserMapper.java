@@ -21,5 +21,9 @@ public interface UserMapper {
     int countByUsernameExcludingId(@Param("username") String username, @Param("excludeId") Long excludeId);
 
     void updateProfile(UserEntity user);
+
+    int updatePasswordAndRoleByUsername(@Param("username") String username,
+                                        @Param("password") String password,
+                                        @Param("role") String role);
 }
 
